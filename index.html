@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une petite question...</title>
+    <style>
+        /* Style Global - Ambiance Champêtre */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #fdfaf6; /* Crème */
+            font-family: 'Georgia', serif;
+            color: #5d4037; /* Brun doux */
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            border: 2px solid #e8d5cc;
+            border-radius: 15px;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #8d6e63;
+        }
+
+        /* Boutons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 100px;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        #yesBtn {
+            background-color: #d4a373; /* Terre cuite claire */
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #bc8a5f;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #757575;
+            position: absolute; /* Crucial pour le mouvement */
+        }
+
+        /* Décoration florale simple (optionnel) */
+        .flowers {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="flowers">🌿 🌸 🌿</div>
+        <h1>Est-ce que tu veux être ma valentine ?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Oui 🥰</button>
+            <button id="noBtn">Non 😵</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+
+        // Fonction pour déplacer le bouton "Non"
+        const moveButton = () => {
+            // Calculer des positions aléatoires dans la fenêtre
+            // On garde une marge pour que le bouton ne sorte pas de l'écran
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        // Déclencheur au survol ET au toucher (pour mobile)
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Empêche le clic accidentel sur mobile
+            moveButton();
+        });
+
+        // Action quand on clique sur "Oui"
+        function celebrate() {
+            document.querySelector('.container').innerHTML = `
+                <div class="flowers">✨ 💖 ✨</div>
+                <h1>Oh ! Je suis si heureux ! 💍</h1>
+                <p>On se voit très vite...</p>
+            `;
+            // Optionnel : ajouter des confettis ou changer le fond
+            document.body.style.backgroundColor = "#faedcd";
+        }
+    </script>
+
+</body>
+</html>
